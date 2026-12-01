@@ -1,0 +1,24 @@
+{
+  "name": "socialmediascraper-mastra-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Community-owned deterministic SocialMediaScraper MCP planning example for Mastra. https://socialmediascraper.org/",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "demo": "tsx demo.ts",
+    "test": "tsx --test planning.test.ts"
+  },
+  "dependencies": {
+    "@mastra/core": "1.86.0",
+    "@mastra/mcp": "2.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

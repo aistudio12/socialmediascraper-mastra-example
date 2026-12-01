@@ -1,0 +1,126 @@
+{
+  "status": "preview_only",
+  "website": "https://socialmediascraper.org/",
+  "source": "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+  "adapterRevision": "724ae6103d7f12b5212e3e60ad5399f2b64fd36e",
+  "exposedTools": [
+    "list_operations",
+    "describe_operation",
+    "preview_request"
+  ],
+  "schema": {
+    "path": "/v1/youtube/transcript",
+    "method": "GET",
+    "operationId": "youtube_transcript",
+    "summary": "Transcript",
+    "tags": [
+      "youtube"
+    ],
+    "description": "Transcript. See request parameters, response format and published request pricing.",
+    "parameters": [
+      {
+        "name": "url",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "example": "https://www.youtube.com/watch?v=bjVIDXPP7Uk",
+        "in": "query"
+      },
+      {
+        "name": "language",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "example": "en",
+        "in": "query"
+      },
+      {
+        "name": "original_audio",
+        "required": false,
+        "schema": {
+          "type": "boolean"
+        },
+        "example": "true",
+        "in": "query"
+      },
+      {
+        "name": "cache_max_age",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "1d",
+            "3d",
+            "7d",
+            "14d",
+            "30d"
+          ]
+        },
+        "example": "7d",
+        "in": "query"
+      },
+      {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      }
+    ],
+    "security": [
+      {
+        "ApiKey": []
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Bounded normalized public-data response"
+      },
+      "400": {
+        "description": "Invalid input"
+      },
+      "401": {
+        "description": "Invalid API key"
+      },
+      "402": {
+        "description": "Insufficient credits"
+      },
+      "503": {
+        "description": "Service temporarily unavailable"
+      }
+    },
+    "x-live-status": "verified",
+    "x-response-kind": "transcript",
+    "x-price": {
+      "capability": "youtube.transcript",
+      "version": "2026-11-23.retail-1",
+      "currency": "USD",
+      "unit_scale": 1000000000,
+      "amount_units": 2444000,
+      "amount_usd": "0.002444000",
+      "billing_basis": "request"
+    },
+    "x-pagination-fields": [],
+    "x-required-any-of": [],
+    "resolved_required_any_of": [],
+    "required_metadata_note": "Input keys follow the request schema. Raw x-required-any-of is retained; spelling aliases are resolved only when uniquely matched."
+  },
+  "preview": {
+    "operation_id": "youtube_transcript",
+    "method": "GET",
+    "url": "https://socialmediascraper.org/v1/youtube/transcript?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DjfKfPfyJRdk",
+    "body": null,
+    "idempotency_key": "mastra-plan-4e99af1d-7f3d-4c3a-bab7-ce58f99e0b53",
+    "estimated_usd": "0.002444000",
+    "price_version": "2026-11-23.retail-1",
+    "spec_version": "2026-11-23.2",
+    "live_status": "verified",
+    "warning": "Snapshot estimate only. Check current prices before enabling paid execution."
+  },
+  "limitation": "Dated offline snapshot; estimates and source availability can change. No source retrieval, price reservation or paid request."
+}
